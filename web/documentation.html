@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Documentation et instructions de lancement de MedHE Secure AI.">
+    <title>Documentation — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="documentation">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link" data-page-link="home" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+        <a class="nav-link" data-page-link="features" href="features.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m19 15 2 1-2 3-2-1-2 1v2h-4v-2l-2-1-2 1-2-3 2-1v-3l-2-1 2-3 2 1 2-1V6h4v2l2 1 2-1 2 3-2 1z"/></svg>Fonctionnalités</a>
+        <a class="nav-link" data-page-link="users" href="users.html?v=6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zm13-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 4 5"/></svg>Utilisateurs</a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></svg>Documentation</a>
+        <a class="nav-link" data-page-link="results" href="results.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9zm6 0V5h4v15zm6 0V8h4v12z"/></svg>Résultats</a>
+        <a class="nav-link" data-page-link="about" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>À propos</a>
+        <a class="login-button" href="auth.html?v=6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0z"/></svg>Se connecter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero"><div class="page-hero-content"><div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Documentation</span></div><p class="eyebrow">Guide technique</p><h1>Documentation <span>de la plateforme</span></h1><p>Configuration du service local, périmètre de sécurité et état réel des fonctions disponibles.</p></div></section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>Démarrer localement</h2><p>Prérequis : CMake 3.16+, un compilateur C++17, Python 3, OpenSSL pour HTTPS local et les dépendances de requirements.txt.</p></div></div>
+          <div class="docs-grid">
+            <article class="content-panel">
+              <h3>Compiler et vérifier le moteur C++</h3>
+              <p>Depuis la racine du dépôt, compilez Microsoft SEAL et exécutez les tests automatisés. Aucun résultat de démonstration n’est produit par défaut.</p>
+              <pre class="code-block"><code>cmake -S . -B build
+cmake --build build -j2
+ctest --test-dir build --output-on-failure</code></pre>
+              <p>Les outils de benchmark exigent un CSV explicitement fourni et un chemin de sortie explicite. Aucun jeu de données n’est inclus dans le dépôt. N’utilisez que des données dont l’usage est autorisé ; le résultat informatique ne constitue pas une validation clinique.</p>
+              <pre class="code-block"><code>./build/medhe_demo --dataset donnees-autorisees.csv rapport-classique.csv
+./build/medhe_he_demo --dataset donnees-autorisees.csv rapport-ckks.csv</code></pre>
+            </article>
+            <article class="content-panel">
+              <h3>Lancer le backend local</h3>
+              <p>Sur Debian/Ubuntu, PEP 668 interdit l’installation globale avec pip. Créez un environnement virtuel et installez-y les dépendances. Si le module venv manque sous Python 3.12, installez <code>python3.12-venv</code> (ou le paquet correspondant à votre version).</p>
+              <pre class="code-block"><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python backend/app.py create-admin
+python backend/app.py serve --port 8765</code></pre>
+              <p>Arrêtez d’abord un ancien serveur statique utilisant déjà le port 8765. Activez <code>source .venv/bin/activate</code> dans chaque nouveau terminal avant d’utiliser les commandes Python.</p>
+              <p>Le mot de passe est saisi sans affichage. Ouvrez <code>http://localhost:8765</code> puis connectez-vous. Après authentification, le tableau de bord et les liens disponibles dépendent du rôle ; les pages protégées sont aussi vérifiées par le backend. Les comptes supplémentaires sont provisionnés depuis Utilisateurs ; leur mot de passe provisoire doit être changé à la première connexion. La 2FA TOTP se configure depuis Sécurité.</p>
+              <p>Le backend écoute uniquement sur localhost et stocke ses comptes dans <code>data/auth.sqlite3</code>. Arrêtez-le avec Ctrl+C. Les pages Dossiers et Rapports sont liées depuis Fonctionnalités.</p>
+            </article>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>HTTPS local</h2><p>Le mode HTTPS est optionnel en développement; le backend reste limité à localhost.</p></div></div>
+          <div class="content-panel">
+            <p>Créez un certificat auto-signé dans le dossier local ignoré par Git, puis démarrez le serveur en fournissant les deux fichiers :</p>
+            <pre class="code-block"><code>mkdir -p data
+openssl req -x509 -newkey rsa:3072 -nodes -days 365 \
+  -keyout data/local-key.pem -out data/local-cert.pem \
+  -subj "/CN=localhost" \
+  -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+chmod 600 data/local-key.pem
+python backend/app.py serve --port 8765 \
+  --tls-cert data/local-cert.pem --tls-key data/local-key.pem</code></pre>
+            <p>Pour le client CKKS, indiquez la racine de confiance : <code>python3 scripts/he_infer.py --server https://localhost:8765 --ca-cert data/local-cert.pem</code>. Le navigateur doit également faire confiance au certificat.</p>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>Inférence privée</h2><p>Le moteur CKKS traite une requête chiffrée sans recevoir la clé secrète. L’API applicative reste désactivée tant qu’un modèle n’est pas configuré.</p></div></div>
+          <div class="content-panel">
+            <ol class="guide-list">
+              <li><strong>Le client C++ chiffre les caractéristiques définies par le modèle.</strong> Il génère les clés et conserve la clé secrète dans sa mémoire.</li>
+              <li><strong>L’API locale transmet ciphertext et clés d’évaluation.</strong> Le processus serveur C++ calcule la sortie avec SEAL CKKS et renvoie un ciphertext.</li>
+              <li><strong>Le client déchiffre la sortie.</strong> Seul le client utilisant sa clé secrète obtient la probabilité expérimentale.</li>
+            </ol>
+            <p>Pour utiliser la page web, démarrez le compagnon local dans un autre terminal pendant que le backend est actif, puis ouvrez le port 8766. Connectez-vous aussi au compagnon : il n’affiche l’espace d’inférence qu’aux rôles autorisés. Le compagnon exécute le client C++ sur cet appareil ; il ne transmet au backend que le ciphertext. Vous pouvez aussi garder l’interface en ligne de commande.</p>
+            <pre class="code-block"><code>source .venv/bin/activate
+python scripts/inference_bridge.py
+# Dans le navigateur : http://127.0.0.1:8766/</code></pre>
+            <p>Aucun modèle n’est fourni ni configuré ; les commandes ci-dessus ne permettent donc pas actuellement de lancer une inférence. Une configuration de modèle doit être produite et revue par l’opérateur avant d’être définie dans <code>MEDHE_MODEL_CONFIG</code>. Le fichier texte versionné déclare deux noms de variables, deux poids et un biais ; les variables sont affichées depuis cette configuration. La présence du fichier ne vaut pas validation clinique. Avec un backend HTTPS, démarrez le compagnon avec <code>--server https://localhost:8765 --ca-cert data/local-cert.pem</code>.</p>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="notice-panel"><span>!</span><p><strong>État de disponibilité.</strong> Le backend écoute uniquement sur localhost ; HTTPS doit être explicitement configuré. Aucun modèle, jeu clinique autorisé ou résultat d’évaluation n’est fourni. N’utilisez pas de données de santé réelles ; la plateforme n’est pas destinée aux soins et n’est pas prête pour un déploiement clinique.</p></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand brand-footer" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a><p>Projet expérimental — pas un dispositif médical.</p></footer>
+  </body>
+</html>

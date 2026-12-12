@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+  <head> 
+    <script src="clic.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Gestion des identifiants pseudonymisés MedHE Secure AI.">
+    <title>Dossiers — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <script src="app.js" defer></script>
+    <script src="patients.js?v=1" defer></script>
+  </head>
+  <body data-page="patients">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link" data-page-link="home" href="index.html">Accueil</a>
+        <a class="nav-link" data-page-link="features" href="features.html">Fonctionnalités</a>
+        <a class="nav-link" data-page-link="users" href="users.html">Utilisateurs</a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html">Documentation</a>
+        <a class="nav-link" data-page-link="results" href="results.html">Résultats</a>
+        <a class="nav-link" data-page-link="about" href="about.html">À propos</a>
+        <a class="login-button" href="auth.html">Se connecter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Dossiers</span></div>
+          <p class="eyebrow">Gestion pseudonymisée</p>
+          <h1>Dossiers <span>pseudonymisés</span></h1>
+          <p>Consultez les identifiants pseudonymisés et les métadonnées des analyses chiffrées autorisées.</p>
+        </div>
+      </section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="notice-panel">
+            <span>!</span>
+            <p><strong>Module de données cliniques non activé.</strong> Cette interface ne recueille aucun identifiant direct ni contenu clinique. L’inférence est désactivée faute de modèle configuré ; n’utilisez pas ce service avec des données de santé réelles.</p>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>Mes dossiers</h2><p>Le rôle administrateur voit tous les dossiers; les autres rôles voient uniquement ceux qu’ils ont créés.</p></div></div>
+          <form class="user-create-form" id="patient-create-form" hidden>
+            <h3>Créer un dossier</h3>
+            <p>L’identifiant pseudonymisé est généré par le serveur. N’envoyez aucun identifiant direct.</p>
+            <button class="button button-primary" type="submit">Créer un dossier</button>
+          </form>
+          <p class="user-disabled-help" id="patient-feedback" role="status" aria-live="polite">Vérification de la session…</p>
+          <div class="user-table-wrap">
+            <table class="user-table">
+              <thead><tr><th scope="col">Identifiant pseudonymisé</th><th scope="col">Créé le (UTC)</th><th scope="col">Analyses chiffrées</th><th scope="col">Historique</th></tr></thead>
+              <tbody id="patient-table-body"><tr><td class="user-empty" colspan="4">Connexion requise.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="page-section" id="patient-history-section" hidden>
+          <div class="page-section-heading"><div><h2 id="patient-history-title">Historique chiffré</h2><p>Seules les métadonnées sont affichées. Aucun ciphertext ni résultat médical n’est exposé par cette page.</p></div></div>
+          <div class="user-table-wrap">
+            <table class="user-table">
+              <thead><tr><th scope="col">Analyse</th><th scope="col">Date UTC</th><th scope="col">Résultat déchiffrable</th></tr></thead>
+              <tbody id="patient-history-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="content-panel">
+            <h2>Ajouter une inférence chiffrée</h2>
+            <p>L’inférence privée n’est pas disponible tant qu’un modèle autorisé et son schéma de variables ne sont pas configurés.</p>
+            <a class="button button-primary" data-role-access="admin doctor researcher client" href="http://127.0.0.1:8766/" hidden>Chiffrer et lancer une inférence</a>
+            <p>Aucun résultat de démonstration n’est généré ni conservé.</p>
+            <a class="button button-secondary" href="documentation.html">Consulter le guide d’inférence</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand brand-footer" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a><p>Aucun contenu clinique n’est accepté.</p></footer>
+  </body>
+</html>

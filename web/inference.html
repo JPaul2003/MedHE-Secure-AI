@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Chiffrement CKKS local et inférence médicale expérimentale.">
+    <title>Inférence privée — MedHE Secure AI</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/inference.js" defer></script>
+  </head>
+  <body data-page="inference">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="MedHE Secure AI, inférence privée">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
+        <span class="brand-name">MedHE <strong>Secure AI</strong></span>
+      </a>
+      <a class="nav-link" href="http://127.0.0.1:8765/web/features.html">Retour au site</a>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="http://127.0.0.1:8765/web/index.html">Accueil</a><span>/</span><span>Inférence privée</span></div>
+          <p class="eyebrow">Client CKKS local</p>
+          <h1>Chiffrer, calculer, <span>déchiffrer</span></h1>
+          <p>Le client chiffre les entrées et garde la clé secrète. L’inférence restera indisponible jusqu’à la configuration d’un modèle autorisé.</p>
+        </div>
+      </section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="notice-panel">
+            <span>!</span>
+            <p><strong>Inférence désactivée.</strong> Aucun modèle n’est configuré et aucun résultat de démonstration n’est utilisé. N’envoyez aucune donnée de santé réelle. L’accès au formulaire restera fermé jusqu’à la configuration d’un modèle et de son schéma d’entrée.</p>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="content-panel">
+            <div class="page-section-heading">
+              <div><h2>Accès au client local</h2><p id="bridge-status" role="status" aria-live="polite">Vérification du client local…</p></div>
+            </div>
+            <form class="inference-form" id="local-login-form">
+              <label>Courriel du compte
+                <input name="email" type="email" autocomplete="username" maxlength="254" required>
+              </label>
+              <label>Mot de passe
+                <input name="password" type="password" autocomplete="current-password" maxlength="256" required>
+              </label>
+              <label>Code d’authentification 2FA <span>(si activée)</span>
+                <input name="totp_code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+              </label>
+              <button class="button button-primary" id="local-login-submit" type="submit" disabled>Se connecter</button>
+            </form>
+            <p class="inference-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+            <section id="inference-workspace" hidden>
+              <div class="module-card-top inference-session-summary">
+                <p id="local-user-summary" aria-live="polite"></p>
+                <button class="user-logout-button" id="local-logout" type="button">Se déconnecter</button>
+              </div>
+              <h2>Nouvelle inférence chiffrée</h2>
+              <form class="inference-form" id="inference-form">
+                <label><span data-model-feature-name="0">Variable 1</span> <span>(nombre de -1 à 1)</span>
+                  <input name="feature_1" type="number" min="-1" max="1" step="any" required>
+                </label>
+                <label><span data-model-feature-name="1">Variable 2</span> <span>(nombre de -1 à 1)</span>
+                  <input name="feature_2" type="number" min="-1" max="1" step="any" required>
+                </label>
+                <label>Identifiant pseudonymisé <span>(facultatif, PAT-…)</span>
+                  <input name="patient_pseudonym" type="text" pattern="PAT-[0-9A-F]{16}" maxlength="20" autocomplete="off">
+                </label>
+                <button class="button button-primary" id="inference-submit" type="submit" disabled>Lancer l’inférence chiffrée</button>
+              </form>
+              <p class="inference-feedback" id="inference-feedback" role="status" aria-live="polite"></p>
+              <section class="inference-result" id="inference-result" aria-live="polite" hidden>
+                <h3>Résultat déchiffré localement</h3>
+                <p>Probabilité expérimentale : <strong id="inference-probability"></strong></p>
+                <p id="inference-analysis"></p>
+                <p class="result-disclaimer">Résultat de recherche uniquement — ce n’est pas un diagnostic médical.</p>
+              </section>
+            </section>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="content-panel">
+            <h2>Comment démarrer le client local</h2>
+            <p>Dans un terminal séparé, depuis le dossier du projet, lancez le compagnon. Gardez-le actif pendant l’utilisation de cette page.</p>
+            <pre class="code-block"><code>source .venv/bin/activate
+python scripts/inference_bridge.py</code></pre>
+            <p>Le serveur MedHE doit aussi être actif sur le port 8765. Le client C++ <code>build/medhe_he_client</code> doit avoir été compilé.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand brand-footer" href="/"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a>    <p>Modèle non configuré — aucune inférence disponible.</p></footer>
+  </body>
+</html>

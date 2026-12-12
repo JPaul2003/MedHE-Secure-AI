@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <link rel="stylesheet" href="animations.css?v=2">
+    <script src="animations.js?v=2" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Gestion des comptes et des rôles MedHE Secure AI.">
+    <title>Utilisateurs — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="app.js" defer></script>
+    <script src="users.js?v=1" defer></script>
+
+    <link rel="stylesheet" href="animations.css?v=2">
+    <script src="animations.js?v=2" defer></script>
+  </head>
+  <body data-page="users">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link" data-page-link="home" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+        <a class="nav-link" data-page-link="features" href="features.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m19 15 2 1-2 3-2-1-2 1v2h-4v-2l-2-1-2 1-2-3 2-1v-3l-2-1 2-3 2 1 2-1V6h4v2l2 1 2-1 2 3-2 1z"/></svg>Fonctionnalités</a>
+        <a class="nav-link" data-page-link="users" href="users.html?v=6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zm13-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 4 5"/></svg>Utilisateurs</a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></svg>Documentation</a>
+        <a class="nav-link" data-page-link="results" href="results.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9zm6 0V5h4v15zm6 0V8h4v12z"/></svg>Résultats</a>
+        <a class="nav-link" data-page-link="about" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>À propos</a>
+        <a class="login-button" href="auth.html?v=6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0z"/></svg>Se connecter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Utilisateurs</span></div>
+          <p class="eyebrow">Administration</p>
+          <h1>Gestion des <span>utilisateurs</span></h1>
+          <p>Gestion locale des comptes, des rôles et des sessions.</p>
+        </div>
+      </section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="notice-panel user-admin-notice" id="user-admin-notice" role="status">
+            <span>!</span>
+            <p id="user-admin-message"><strong>Vérification de la session…</strong> Les données et actions de gestion sont vérifiées par le backend.</p>
+            <a id="users-login-link" href="auth.html?v=6" hidden>Se connecter</a>
+            <button class="user-logout-button" id="logout-button" type="button" hidden>Se déconnecter</button>
+          </div>
+        </section>
+        <section class="page-section" aria-labelledby="user-overview-title">
+          <div class="page-section-heading"><div><h2 id="user-overview-title">Vue d’ensemble</h2><p>Indicateurs issus de la base locale et du journal d’audit.</p></div><span class="status-badge is-progress" id="backend-status">Connexion requise</span></div>
+          <div class="user-stats">
+            <article class="result-card"><span class="result-card-label">Comptes enregistrés</span><strong class="user-stat-value" id="users-count">—</strong><span class="user-stat-note">Comptes connus du service local</span></article>
+            <article class="result-card"><span class="result-card-label">Sessions actives</span><strong class="user-stat-value" id="sessions-count">—</strong><span class="user-stat-note">Sessions non expirées</span></article>
+            <article class="result-card"><span class="result-card-label">Échecs de connexion (24 h)</span><strong class="user-stat-value" id="failed-logins-count">—</strong><span class="user-stat-note">Événements dans le journal d’audit</span></article>
+          </div>
+        </section>
+        <section class="page-section" aria-labelledby="user-directory-title">
+          <div class="page-section-heading"><div><h2 id="user-directory-title">Répertoire des comptes</h2><p>Visible uniquement pour un administrateur authentifié.</p></div></div>
+          <div class="user-toolbar">
+            <label class="user-search">Rechercher un compte<input id="user-search" type="search" placeholder="Nom ou adresse courriel" disabled></label>
+            <label class="user-role-filter">Filtrer par rôle<select id="user-role-filter" disabled><option value="">Tous les rôles</option><option value="admin">Administrateur</option><option value="doctor">Médecin</option><option value="researcher">Chercheur</option><option value="client">Client</option><option value="auditor">Auditeur</option></select></label>
+            <button class="button button-primary" id="create-user-button" type="button" disabled>Créer un compte</button>
+          </div>
+          <form class="user-create-form" id="create-user-form" hidden>
+            <h3>Créer un compte</h3>
+            <label>Nom affiché<input name="display_name" maxlength="100" required></label>
+            <label>Adresse courriel<input name="email" type="email" maxlength="254" required></label>
+            <label>Rôle<select name="role" required><option value="client">Client</option><option value="doctor">Médecin</option><option value="researcher">Chercheur</option><option value="auditor">Auditeur</option><option value="admin">Administrateur</option></select></label>
+            <p>Un mot de passe provisoire sera généré et affiché une seule fois. La personne devra le changer à sa première connexion.</p>
+            <button class="button button-primary" type="submit">Créer le compte</button>
+          </form>
+          <div class="credential-panel" id="temporary-credential" hidden>
+            <strong>Mot de passe provisoire — à transmettre par un canal séparé :</strong>
+            <code id="temporary-password"></code>
+          </div>
+          <p class="user-disabled-help" id="user-feedback" role="status" aria-live="polite">Connexion requise pour consulter les comptes.</p>
+          <div class="user-table-wrap">
+            <table class="user-table">
+              <thead><tr><th scope="col">Utilisateur</th><th scope="col">Adresse courriel</th><th scope="col">Rôle</th><th scope="col">État</th><th scope="col">Dernière connexion</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="user-table-body"><tr><td class="user-empty" colspan="6">Connexion requise.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="page-section" aria-labelledby="audit-title" id="audit-section" hidden>
+          <div class="page-section-heading"><div><h2 id="audit-title">Journal de sécurité</h2><p>Événements de connexion et opérations de comptes.</p></div></div>
+          <div class="user-table-wrap">
+            <table class="user-table">
+              <thead><tr><th scope="col">Date UTC</th><th scope="col">Acteur</th><th scope="col">Action</th><th scope="col">Cible</th><th scope="col">Résultat</th></tr></thead>
+              <tbody id="audit-table-body"><tr><td class="user-empty" colspan="5">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="page-section" aria-labelledby="roles-title">
+          <div class="page-section-heading"><div><h2 id="roles-title">Rôles et permissions</h2><p>Les contrôles administrateur/auditeur sont appliqués par l’API ; les permissions métier restent à développer.</p></div></div>
+          <div class="permission-grid">
+            <article class="permission-card"><h3>Administrateur</h3><p>Gestion des comptes et des rôles du service local.</p></article>
+            <article class="permission-card"><h3>Médecin</h3><p>Consultation et soumission de dossiers qui lui sont autorisés.</p></article>
+            <article class="permission-card"><h3>Chercheur</h3><p>Analyse et expérimentation sur des données autorisées.</p></article>
+            <article class="permission-card"><h3>Client</h3><p>Chiffrement et envoi de ses propres données au service.</p></article>
+            <article class="permission-card"><h3>Auditeur</h3><p>Consultation en lecture seule du journal d’audit local.</p></article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand brand-footer" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a><p>Inférence désactivée tant qu’aucun modèle n’est configuré.</p></footer>
+  </body>
+</html>

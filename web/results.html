@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <link rel="stylesheet" href="animations.css?v=2">
+    <script src="animations.js?v=2" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="État de qualification des modèles et résultats MedHE Secure AI.">
+    <title>Évaluation — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=7">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="results">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
+        <span class="brand-name">MedHE <strong>Secure AI</strong></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link" data-page-link="home" href="index.html">Accueil</a>
+        <a class="nav-link" data-page-link="features" href="features.html">Fonctionnalités</a>
+        <a class="nav-link" data-page-link="users" href="users.html">Utilisateurs</a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html">Documentation</a>
+        <a class="nav-link" data-page-link="results" href="results.html">Évaluation</a>
+        <a class="nav-link" data-page-link="about" href="about.html">À propos</a>
+        <a class="login-button" href="auth.html">Se connecter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Évaluation</span></div>
+          <p class="eyebrow">État de qualification</p>
+          <h1>Résultats <span>non publiés</span></h1>
+          <p>Aucune mesure de performance n’est présentée tant qu’un modèle autorisé et un protocole d’évaluation reproductible ne sont pas configurés.</p>
+        </div>
+      </section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="notice-panel">
+            <span>!</span>
+            <p><strong>Aucun modèle n’est configuré.</strong> L’inférence applicative est désactivée. Les anciens benchmarks synthétiques ont été retirés ; aucune prédiction de démonstration ni métrique clinique n’est affichée.</p>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>Conditions de publication</h2><p>Les résultats seront visibles uniquement après la mise en place et la revue des éléments suivants.</p></div></div>
+          <div class="steps-grid">
+            <article class="step-card"><span>01</span><h3>Modèle autorisé</h3><p>Provenance, version, paramètres et schéma des variables documentés par le responsable du modèle.</p></article>
+            <article class="step-card"><span>02</span><h3>Protocole reproductible</h3><p>Jeu de données autorisé, séparation indépendante, métriques définies et environnement d’exécution versionné.</p></article>
+            <article class="step-card"><span>03</span><h3>Revue indépendante</h3><p>Vérification technique, sécurité et portée d’usage avant toute interprétation clinique.</p></article>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="content-panel">
+            <h2>Portée d’usage</h2>
+            <p>Cette interface ne fournit actuellement aucun résultat médical. Une mesure de performance informatique, lorsqu’elle sera disponible, ne constituera pas à elle seule une validation clinique ni une autorisation de prise en charge.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
+        <span class="brand-name">MedHE <strong>Secure AI</strong></span>
+      </a>
+      <p>Aucun résultat clinique publié.</p>
+    </footer>
+  </body>
+</html>

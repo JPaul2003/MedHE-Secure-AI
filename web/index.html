@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta
+      name="description"
+      content="MedHE Secure AI — projet de recherche sur l'inférence médicale confidentielle."
+    >
+    <title>MedHE Secure AI — Inférence médicale confidentielle</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="home">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/>
+          <path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+        </svg>
+        <span class="brand-name">MedHE <strong>Secure AI</strong></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Ouvrir le menu</span>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link is-active" data-page-link="home" href="index.html" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          Accueil
+        </a>
+        <a class="nav-link" data-page-link="features" href="features.html?v=6">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.2 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.2a7 7 0 0 1-.1 1.8Z"/></svg>
+          Fonctionnalités
+        </a>
+        <a class="nav-link" data-page-link="users" href="users.html?v=6">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zm13-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 4 5"/></svg>
+          Utilisateurs
+        </a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg>
+          Documentation
+        </a>
+        <a class="nav-link" data-page-link="results" href="results.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9zm6 0V5h4v15zm6 0V8h4v12z"/></svg>
+          Résultats
+        </a>
+        <a class="nav-link" data-page-link="about" href="about.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+          À propos
+        </a>
+        <a class="login-button" href="auth.html?v=6">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0z"/></svg>
+          Se connecter
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Projet de recherche en cours</p>
+          <h1>MedHE <span>Secure AI</span></h1>
+          <h2>Une intelligence médicale confidentielle<br class="desktop-break"> au service de la santé</h2>
+          <p class="hero-description">
+            Étudier l’inférence sur des données médicales chiffrées grâce à la
+            cryptographie homomorphe — sans exposer les données au serveur.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="auth.html?v=6">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0z"/></svg>
+              Se connecter
+            </a>
+            <a class="button button-secondary" href="features.html?v=6">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.2-7.3L3 10.5 21 3Z"/><path d="m10.3 13.7 4.5-4.5"/></svg>
+              Fonctionnalités
+            </a>
+            <a class="button button-secondary" href="documentation.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></svg>
+              Consulter la documentation
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Illustration d'une professionnelle de santé utilisant une tablette, protégée par un bouclier numérique">
+          <svg viewBox="0 0 700 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="clinic" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#d8f3f5"/>
+                <stop offset=".55" stop-color="#8ecdd5"/>
+                <stop offset="1" stop-color="#4f9eae"/>
+              </linearGradient>
+              <linearGradient id="coat" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#fff"/>
+                <stop offset="1" stop-color="#b6e2e8"/>
+              </linearGradient>
+              <linearGradient id="shield" x1="0" x2="1" y1="0" y2="1">
+                <stop stop-color="#18b2bb"/>
+                <stop offset="1" stop-color="#007f91"/>
+              </linearGradient>
+              <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#16445c" flood-opacity=".2"/>
+              </filter>
+            </defs>
+            <rect width="700" height="460" rx="32" fill="url(#clinic)"/>
+            <path d="M487 0h213v460H389c78-69 116-172 98-287C478 99 476 43 487 0Z" fill="#d9f3f5" opacity=".56"/>
+            <g opacity=".28" stroke="#fff" stroke-width="9">
+              <path d="M520 60h150M540 103h130M546 147h124M530 191h140"/>
+              <path d="M585 28v196M632 28v196"/>
+            </g>
+            <circle cx="376" cy="208" r="184" fill="#e8f8f8" opacity=".36"/>
+            <path d="M195 460c13-96 42-160 99-192l43-19 91 15c59 34 86 99 91 196Z" fill="url(#coat)" stroke="#d7eef0" stroke-width="4"/>
+            <path d="M314 111c3-51 88-65 115-14 17 32 6 77-14 103-13 18-36 32-57 21-33-17-47-67-44-110Z" fill="#b87961"/>
+            <path d="M310 115c5-53 40-77 82-62 24 9 39 30 39 62-16-4-26-18-32-31-13 23-45 33-89 31Z" fill="#17344c"/>
+            <path d="M330 205c22 20 52 24 79 5l-7 54-66 16-17-19Z" fill="#b87961"/>
+            <path d="m329 250 42 17 42-18 25 18-38 49-40-26-32 31-37-52Z" fill="#fff" stroke="#bfe4e8" stroke-width="3"/>
+            <path d="m367 265-18 46 22 25 24-27-24-44Z" fill="#d6f0f2"/>
+            <path d="M230 294c42-22 81-27 119-16l-25 113-90 69h-47c4-61 16-117 43-166Z" fill="#f8ffff"/>
+            <path d="M430 278c-20-9-49-2-68 14l-86 73c-13 11-11 30 5 37l21 8 111-59 67-28Z" fill="#b87961"/>
+            <path d="M353 365c-10-17-31-23-44-10l-41 37c-10 9-7 25 5 29 9 3 19 1 27-4l47-27Z" fill="#b87961"/>
+            <g transform="translate(396 287) rotate(-13)" filter="url(#soft-shadow)">
+              <rect width="224" height="132" rx="14" fill="#19384e"/>
+              <rect x="8" y="8" width="208" height="116" rx="9" fill="#e8fbfc"/>
+              <path d="M27 89h24l12-28 15 43 15-33 10 18h25" fill="none" stroke="#11a2af" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+              <circle cx="180" cy="43" r="20" fill="#c6edf0"/>
+              <path d="M180 31v24m-12-12h24" stroke="#078b9a" stroke-linecap="round" stroke-width="5"/>
+            </g>
+            <g transform="translate(474 76)" filter="url(#soft-shadow)">
+              <path d="M72 0 138 27v63c0 46-27 82-66 105C33 172 6 136 6 90V27Z" fill="url(#shield)" stroke="#fff" stroke-width="7"/>
+              <path d="M49 85V68a23 23 0 0 1 46 0v17" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11"/>
+              <rect x="38" y="81" width="68" height="54" rx="12" fill="#fff"/>
+              <circle cx="72" cy="104" r="7" fill="#078b9a"/>
+              <path d="M72 108v12" stroke="#078b9a" stroke-linecap="round" stroke-width="5"/>
+            </g>
+            <g fill="#fff" stroke="#fff" stroke-width="3">
+              <circle cx="445" cy="95" r="32" fill="#fff" fill-opacity=".12"/>
+              <circle cx="640" cy="105" r="32" fill="#fff" fill-opacity=".12"/>
+              <circle cx="644" cy="249" r="32" fill="#fff" fill-opacity=".12"/>
+            </g>
+            <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+              <path d="M428 96h10l5-9 7 19 6-12h8"/>
+              <path d="M640 88v34m-17-17h34"/>
+              <ellipse cx="644" cy="239" rx="13" ry="5"/><path d="M631 239v18c0 7 26 7 26 0v-18m-26 8c0 7 26 7 26 0m-26 7c0 7 26 7 26 0"/>
+              <path d="M477 107 458 101m172 4-42-10m58 121-1 1"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="feature-grid" id="fonctionnalites" aria-label="Axes du projet">
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 21v-6a10 10 0 0 1 20 0v6"/><rect x="10" y="20" width="28" height="23" rx="5"/><circle cx="24" cy="30" r="2"/><path d="M24 32v5"/></svg>
+          </span>
+          <div><h3>Confidentialité d’abord</h3><p>Explorer le calcul sur données chiffrées, sans exposer la clé secrète au serveur.</p></div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8v12a10 10 0 0 0 20 0V8"/><path d="M10 8h8m12 0h8M24 30v5a7 7 0 0 0 14 0v-4"/><circle cx="38" cy="28" r="4"/></svg>
+          </span>
+          <div><h3>Cascade expérimentale</h3><p>Étudier l’équilibre entre rapidité, précision et coût cryptographique.</p></div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 39V27h8v12m4 0V18h8v21m4 0V9h8v30"/><path d="m10 20 11-9 8 4 11-9"/><path d="M34 6h6v6"/></svg>
+          </span>
+          <div><h3>Mesures reproductibles</h3><p>Comparer les performances classiques et chiffrées avec des métriques explicites.</p></div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 6h8v14h14v8H28v14h-8V28H6v-8h14z"/></svg>
+          </span>
+          <div><h3>Recherche responsable</h3><p>Des résultats exploratoires, non destinés au diagnostic ni à la décision clinique.</p></div>
+        </article>
+      </section>
+
+      <section class="technology-strip" aria-label="Informations techniques">
+        <div class="technology-item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="4"/><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/></svg>
+          <p><strong>HE expérimental</strong><span>Microsoft SEAL · CKKS</span></p>
+        </div>
+        <div class="technology-item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 17 7v12c0 11-7 18-17 22C14 41 7 34 7 23V11z"/><path d="m16 24 5 5 11-12"/></svg>
+          <p><strong>Sécurité</strong><span>Paramètres à valider</span></p>
+        </div>
+        <div class="technology-item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m16 13-12 11 12 11m16-22 12 11-12 11M28 8l-8 32"/></svg>
+          <p><strong>Langage</strong><span>C++17</span></p>
+        </div>
+        <div class="technology-item">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 33a18 18 0 1 1 32 0"/><path d="M24 24 34 15M9 36h30"/><circle cx="24" cy="24" r="2"/></svg>
+          <p><strong>Évaluation</strong><span>À mesurer et documenter</span></p>
+        </div>
+        <p class="strip-motto">Innover aujourd’hui,<br>pour une santé plus sûre demain <span aria-hidden="true">⌁</span></p>
+      </section>
+
+      <section class="content-section" id="documentation">
+        <div class="section-heading">
+          <p class="eyebrow">Comprendre le projet</p>
+          <h2>La confidentialité au cœur du calcul</h2>
+          <p>L’architecture de calcul utilise Microsoft SEAL CKKS pour traiter des entrées chiffrées. Le client conserve la clé secrète et déchiffre localement la réponse. L’inférence applicative reste désactivée tant qu’aucun modèle autorisé n’est configuré.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span>01</span><h3>Chiffrement côté client</h3><p>Les données et les clés secrètes doivent rester sous le contrôle du client.</p></article>
+          <article class="step-card"><span>02</span><h3>Calcul sur données chiffrées</h3><p>Le serveur exécute uniquement les opérations permises par le schéma HE retenu.</p></article>
+          <article class="step-card"><span>03</span><h3>Résultat déchiffré localement</h3><p>Le résultat chiffré revient au client pour déchiffrement et interprétation autorisée.</p></article>
+        </div>
+      </section>
+
+      <section class="results-section" id="resultats">
+        <div>
+          <p class="eyebrow">État des résultats</p>
+          <h2>Des mesures, pas des promesses</h2>
+          <p>Aucun benchmark ni résultat clinique n’est publié. Une évaluation exigera un modèle autorisé, un protocole reproductible et une revue indépendante.</p>
+        </div>
+        <a class="button button-secondary" href="results.html">Consulter les résultats</a>
+      </section>
+
+      <section class="about-section" id="apropos">
+        <div>
+          <p class="eyebrow">À propos</p>
+          <h2>Une plateforme en phase de qualification</h2>
+        </div>
+        <p>MedHE Secure AI réunit intelligence artificielle, cryptographie et cybersécurité autour de la protection des données pendant leur traitement. Le service n’est pas destiné aux soins et ne doit pas recevoir de données de santé réelles avant les validations techniques, réglementaires et cliniques indépendantes requises.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
+        <span class="brand-name">MedHE <strong>Secure AI</strong></span>
+      </a>
+      <p>Projet expérimental — pas un dispositif médical.</p>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <link rel="stylesheet" href="animations.css?v=2">
+    <script src="animations.js?v=2" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Paramètres TOTP et de sécurité du compte MedHE.">
+    <title>Sécurité — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <script src="app.js" defer></script>
+    <script src="security.js?v=1" defer></script>
+  </head>
+  <body data-page="security">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link" data-page-link="home" href="index.html">Accueil</a>
+        <a class="nav-link" data-page-link="features" href="features.html">Fonctionnalités</a>
+        <a class="nav-link" data-page-link="users" href="users.html">Utilisateurs</a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html">Documentation</a>
+        <a class="nav-link" data-page-link="results" href="results.html">Résultats</a>
+        <a class="nav-link" data-page-link="about" href="about.html">À propos</a>
+        <a class="login-button" href="auth.html">Se connecter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Sécurité</span></div>
+          <p class="eyebrow">Paramètres du compte</p>
+          <h1>Authentification <span>à deux facteurs</span></h1>
+          <p>Activez un code TOTP à usage unique depuis une application d’authentification.</p>
+        </div>
+      </section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="notice-panel">
+            <span>!</span>
+            <p><strong>Protégez votre secret.</strong> Le secret TOTP est chiffré dans la base locale avec une clé séparée aux permissions restreintes. Gardez votre application accessible : il n’y a pas encore de codes de récupération. HTTPS local est configurable avec un certificat opérateur; HTTP reste le mode de développement par défaut.</p>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>État de la protection</h2><p id="security-feedback" role="status" aria-live="polite">Vérification de la session…</p></div><span class="status-badge is-progress" id="two-factor-status">Chargement…</span></div>
+          <form class="user-create-form secure-form" id="two-factor-setup-form" hidden>
+            <h3>Commencer l’activation</h3>
+            <p>Confirmez votre mot de passe pour afficher le secret d’enrôlement.</p>
+            <label for="setup-password">Mot de passe actuel<input id="setup-password" name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+            <button class="button button-primary" type="submit">Générer le secret TOTP</button>
+          </form>
+          <div class="content-panel security-enrollment" id="two-factor-enrollment" hidden>
+            <h3>Enregistrer ce compte dans l’application</h3>
+            <p>Saisissez manuellement ce secret dans une application TOTP. Ne le partagez pas et ne le capturez pas en image.</p>
+            <code id="totp-secret"></code>
+            <p>URI d’enrôlement : <code id="totp-uri"></code></p>
+            <form class="user-create-form secure-form" id="two-factor-enable-form">
+              <label for="enable-code">Code à 6 chiffres<input id="enable-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+              <button class="button button-primary" type="submit">Vérifier et activer la 2FA</button>
+            </form>
+          </div>
+          <form class="user-create-form secure-form" id="two-factor-disable-form" hidden>
+            <h3>Désactiver la 2FA</h3>
+            <label for="disable-password">Mot de passe actuel<input id="disable-password" name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+            <label for="disable-code">Code actuel<input id="disable-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+            <button class="button button-secondary" type="submit">Désactiver la 2FA</button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand brand-footer" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a><p>Fonctionnalité locale expérimentale.</p></footer>
+  </body>
+</html>

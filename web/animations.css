@@ -1,0 +1,43 @@
+/* MedHE Secure AI : animations accordées à styles.css (à charger après) */
+@media (prefers-reduced-motion: no-preference) {
+  .a-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 1000; pointer-events: none;
+    background: linear-gradient(90deg, var(--teal), #54c7c6); transform-origin: left; transform: scaleX(0); }
+
+  /* Illustration de l'accueil */
+  .a-ecg { stroke-dasharray: 1; animation: a-draw 4s ease-in-out infinite; }
+  .a-float { animation: a-float 6s ease-in-out infinite; }
+  .a-flow { stroke-dasharray: 2 26; opacity: .65; animation: a-stream 1.4s linear infinite; }
+  @keyframes a-draw { 0% { stroke-dashoffset: 1; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+  @keyframes a-float { 50% { translate: 0 -9px; } }
+  @keyframes a-stream { to { stroke-dashoffset: -56; } }
+  .status-dot { animation: a-pulse 2s ease-out infinite; }
+  @keyframes a-pulse { from { box-shadow: 0 0 0 0 rgb(11 164 167 / 50%); } to { box-shadow: 0 0 0 10px rgb(11 164 167 / 0%); } }
+
+  /* Anneaux décoratifs qui respirent */
+  .hero::after, .page-hero::after { animation: a-breathe 9s ease-in-out infinite; }
+  @keyframes a-breathe { 50% { scale: 1.06; } }
+
+  /* Reflet au survol du bouton principal */
+  .button-primary, .login-button { position: relative; overflow: hidden; }
+  .button-primary::after, .login-button::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 35%) 50%, transparent 70%);
+    translate: -110% 0; }
+  .button-primary:hover::after, .login-button:hover::after { translate: 110% 0; transition: translate .7s ease; }
+
+  /* Soulignement du menu au survol et au clavier */
+  .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
+
+  /* Cartes des pages internes */
+  .module-card, .result-card, .principle-card, .permission-card, .step-card {
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  .module-card:hover, .result-card:hover, .principle-card:hover, .permission-card:hover, .step-card:hover {
+    transform: translateY(-4px); border-color: #bfe4e8; box-shadow: 0 14px 30px rgb(21 73 99 / 13%); }
+  .feature-icon, .module-icon { transition: scale .25s ease; }
+  .feature-card:hover .feature-icon, .module-card:hover .module-icon { scale: 1.08; }
+
+  /* Menu mobile et résultat d'inférence */
+  .primary-navigation.is-open, .inference-result:not([hidden]) { animation: a-appear .35s ease both; }
+  @keyframes a-appear { from { opacity: 0; translate: 0 -10px; } }
+
+  .a-wait { opacity: 0; }
+}

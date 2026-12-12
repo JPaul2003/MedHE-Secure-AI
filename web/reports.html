@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <link rel="stylesheet" href="animations.css?v=2">
+    <script src="animations.js?v=2" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Rapports opérationnels agrégés MedHE Secure AI.">
+    <title>Rapports — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <script src="app.js" defer></script>
+    <script src="reports.js?v=1" defer></script>
+  </head>
+  <body data-page="reports">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link" data-page-link="home" href="index.html">Accueil</a>
+        <a class="nav-link" data-page-link="features" href="features.html">Fonctionnalités</a>
+        <a class="nav-link" data-page-link="users" href="users.html">Utilisateurs</a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html">Documentation</a>
+        <a class="nav-link" data-page-link="results" href="results.html">Résultats</a>
+        <a class="nav-link" data-page-link="about" href="about.html">À propos</a>
+        <a class="login-button" href="auth.html">Se connecter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Rapports</span></div>
+          <p class="eyebrow">Traçabilité locale</p>
+          <h1>Rapports <span>opérationnels</span></h1>
+          <p>Consultez des indicateurs agrégés et exportez-les en JSON, CSV ou PDF.</p>
+        </div>
+      </section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="notice-panel">
+            <span>!</span>
+            <p><strong>Accès restreint.</strong> Les rapports sont réservés aux administrateurs et auditeurs authentifiés. Ils présentent uniquement des volumes opérationnels agrégés, sans courriels, identifiants pseudonymisés ni valeurs cliniques. Aucun benchmark ni résultat clinique n’est publié.</p>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>Indicateurs</h2><p id="reports-feedback" role="status" aria-live="polite">Chargement du rapport…</p></div></div>
+          <div class="results-grid" id="report-metrics">
+            <article class="result-card"><span class="result-card-label">Comptes</span><strong class="result-card-value" id="metric-users">—</strong></article>
+            <article class="result-card"><span class="result-card-label">Dossiers pseudonymisés</span><strong class="result-card-value" id="metric-patients">—</strong></article>
+            <article class="result-card"><span class="result-card-label">Analyses chiffrées historisées</span><strong class="result-card-value" id="metric-analyses">—</strong></article>
+            <article class="result-card"><span class="result-card-label">Inférences chiffrées (24 h)</span><strong class="result-card-value" id="metric-inferences">—</strong></article>
+            <article class="result-card"><span class="result-card-label">Échecs de connexion (24 h)</span><strong class="result-card-value" id="metric-failures">—</strong></article>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>Exporter le rapport</h2><p>Le fichier est généré à la demande et n’est pas stocké sur le serveur.</p></div></div>
+          <div class="module-actions" id="report-downloads">
+            <button class="button button-secondary" type="button" data-format="json">Télécharger JSON</button>
+            <button class="button button-secondary" type="button" data-format="csv">Télécharger CSV</button>
+            <button class="button button-primary" type="button" data-format="pdf">Télécharger PDF</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand brand-footer" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a><p>Rapports agrégés — pas de données cliniques.</p></footer>
+  </body>
+</html>

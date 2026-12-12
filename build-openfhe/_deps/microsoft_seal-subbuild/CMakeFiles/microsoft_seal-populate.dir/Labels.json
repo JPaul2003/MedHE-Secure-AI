@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/CMakeFiles/microsoft_seal-populate"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/CMakeFiles/microsoft_seal-populate.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/CMakeFiles/microsoft_seal-populate-complete.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/microsoft_seal-populate-build.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/microsoft_seal-populate-configure.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/microsoft_seal-populate-download.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/microsoft_seal-populate-install.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/microsoft_seal-populate-mkdir.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/microsoft_seal-populate-patch.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/microsoft_seal-populate-test.rule"
+		},
+		{
+			"file" : "/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/microsoft_seal-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"microsoft_seal-populate"
+		],
+		"name" : "microsoft_seal-populate"
+	}
+}

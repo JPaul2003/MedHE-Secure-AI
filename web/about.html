@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Mission, principes et feuille de route du projet MedHE Secure AI.">
+    <title>À propos — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="about">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link" data-page-link="home" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+        <a class="nav-link" data-page-link="features" href="features.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m19 15 2 1-2 3-2-1-2 1v2h-4v-2l-2-1-2 1-2-3 2-1v-3l-2-1 2-3 2 1 2-1V6h4v2l2 1 2-1 2 3-2 1z"/></svg>Fonctionnalités</a>
+        <a class="nav-link" data-page-link="users" href="users.html?v=6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zm13-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 4 5"/></svg>Utilisateurs</a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></svg>Documentation</a>
+        <a class="nav-link" data-page-link="results" href="results.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9zm6 0V5h4v15zm6 0V8h4v12z"/></svg>Résultats</a>
+        <a class="nav-link" data-page-link="about" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>À propos</a>
+        <a class="login-button" href="auth.html?v=6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0z"/></svg>Se connecter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero"><div class="page-hero-content"><div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>À propos</span></div><p class="eyebrow">Confidentialité · IA · Cryptographie</p><h1>Une recherche <span>responsable</span></h1><p>MedHE Secure AI étudie l’analyse de données médicales sous chiffrement homomorphe. Le but est de concevoir et d’évaluer une architecture de recherche, pas de fournir un diagnostic.</p></div></section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>Notre mission</h2><p>Concevoir et qualifier le calcul sur données chiffrées sans transmettre la clé secrète du client.</p></div></div>
+          <div class="principles-grid">
+            <article class="principle-card"><span>01</span><h3>Minimiser l’exposition</h3><p>Séparer les identifiants directs des données de calcul et n’activer aucun flux clinique avant l’approbation des protections et autorisations.</p></article>
+            <article class="principle-card"><span>02</span><h3>Mesurer avec transparence</h3><p>Documenter la méthode, les limites, le coût de calcul et les écarts entre inférence classique et chiffrée.</p></article>
+            <article class="principle-card"><span>03</span><h3>Ne pas surinterpréter</h3><p>Les modèles et scores exploratoires ne sont pas validés pour le soin, le diagnostic ou la prise de décision clinique.</p></article>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="page-section-heading"><div><h2>Feuille de route</h2><p>La priorité est de construire des fondations vérifiables avant de connecter des données ou des utilisateurs.</p></div></div>
+          <div class="content-panel">
+            <ol class="roadmap-list">
+              <li><span>1</span>Auditer les paramètres SEAL CKKS avec une revue cryptographique indépendante.</li>
+              <li><span>2</span>Définir l’hébergement, TLS, la gestion des clés et les responsabilités opérationnelles avant tout déploiement réseau.</li>
+              <li><span>3</span>Étendre les dossiers pseudonymisés avec validation des données, import autorisé et gestion de clés client durable.</li>
+              <li><span>4</span>Établir le modèle de menace et préciser l’étude de fuite d’information dite « TorMENNt ».</li>
+              <li><span>5</span>Établir des benchmarks reproductibles à partir d’un jeu autorisé, avec tests d’intégration et rapports traçables.</li>
+              <li><span>6</span>Préparer le déploiement, la surveillance et la documentation d’administration.</li>
+            </ol>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="notice-panel"><span>!</span><p><strong>État actuel :</strong> le service local fournit une API d’authentification, des rôles, une base SQLite et un moteur C++ SEAL CKKS. Aucun modèle n’est configuré, l’inférence est désactivée et aucun résultat de démonstration n’est publié. Le système n’est pas prêt à être exposé sur un réseau ni utilisé en clinique.</p></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand brand-footer" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a><p>Projet expérimental — pas un dispositif médical.</p></footer>
+  </body>
+</html>

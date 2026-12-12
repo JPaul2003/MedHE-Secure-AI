@@ -1,0 +1,12 @@
+# This is a generated file and its contents are an internal implementation detail.
+# The download step will be re-executed if anything in this file changes.
+# No other meaning or use of this file is supported.
+
+method=url
+command=/usr/bin/cmake;-P;/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/download-microsoft_seal-populate.cmake;COMMAND;/usr/bin/cmake;-P;/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/verify-microsoft_seal-populate.cmake;COMMAND;/usr/bin/cmake;-P;/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/microsoft_seal-populate-prefix/src/microsoft_seal-populate-stamp/extract-microsoft_seal-populate.cmake
+source_dir=/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-src
+work_dir=/home/jean/MedHE-Secure-AI/build-openfhe/_deps
+url(s)=https://github.com/microsoft/SEAL/archive/refs/tags/v4.1.2.tar.gz
+hash=SHA256=acc2a1a127a85d1e1ffcca3ffd148f736e665df6d6b072df0e42fff64795a13c
+no_extract=
+

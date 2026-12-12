@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script src="clic.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="Connexion à l’espace sécurisé MedHE Secure AI.">
+    <title>Connexion — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="auth.js?v=1" defer></script>
+  </head>
+  <body class="auth-page">
+    <header class="auth-header">
+      <a class="brand" href="/?v=6" aria-label="Retour à l’accueil MedHE Secure AI"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a>
+      <a class="auth-back-link" href="/?v=6">Retour à l’accueil</a>
+    </header>
+    <main class="auth-layout">
+      <section class="auth-intro">
+        <p class="eyebrow">Espace sécurisé</p>
+        <h1>La confidentialité commence par <span>un accès protégé.</span></h1>
+        <p>Connectez-vous avec les identifiants qui vous ont été attribués par l’administrateur.</p>
+        <ul class="auth-security-list">
+          <li>Comptes et permissions associés à un rôle.</li>
+          <li>Code TOTP en deux étapes configurable dans Sécurité.</li>
+          <li>Sessions et événements de sécurité traçables.</li>
+        </ul>
+      </section>
+      <section class="auth-card" aria-labelledby="auth-title">
+        <div class="auth-card-heading">
+          <span class="module-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M12 14v3"/></svg></span>
+          <div><p class="eyebrow">Compte MedHE</p><h2 id="auth-title">Se connecter</h2></div>
+        </div>
+        <div class="auth-warning" id="auth-warning" role="alert" hidden></div>
+        <form class="auth-fields" id="login-form" aria-describedby="auth-status">
+          <label for="auth-email">Adresse courriel</label>
+          <input id="auth-email" name="email" type="email" autocomplete="username" placeholder="nom@organisation.fr" maxlength="254" required>
+          <label for="auth-password">Mot de passe</label>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" maxlength="256" required>
+          <div id="two-factor-entry" hidden>
+            <label for="totp-code">Code d’authentification</label>
+            <input id="totp-code" name="totp_code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-describedby="totp-help">
+            <small id="totp-help">Saisissez le code à 6 chiffres de votre application.</small>
+          </div>
+          <div class="auth-form-options"><span>Mot de passe oublié ?</span><span>Contactez un administrateur pour le réinitialiser.</span></div>
+          <button class="button button-primary auth-submit" type="submit">Se connecter</button>
+        </form>
+        <form class="auth-fields" id="change-password-form" aria-describedby="auth-status" hidden>
+          <label for="current-password">Mot de passe temporaire ou actuel</label>
+          <input id="current-password" name="current_password" type="password" autocomplete="current-password" maxlength="256" required>
+          <label for="new-password">Nouveau mot de passe</label>
+          <input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+          <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+          <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+          <button class="button button-primary auth-submit" type="submit">Changer le mot de passe</button>
+        </form>
+        <p class="auth-disabled-message" id="auth-status" role="status" aria-live="polite"></p>
+        <div class="auth-two-factor">
+          <h3>Vérification en deux étapes</h3>
+          <p>Activez le TOTP après connexion depuis les paramètres de sécurité. Configurez-le uniquement sur un appareil que vous contrôlez.</p>
+        </div>
+        <p class="auth-signup">Vous n’avez pas de compte ? <span>Demandez à un administrateur de créer votre compte.</span></p>
+      </section>
+    </main>
+    <footer class="auth-footer"><p>Prototype local — n’utilisez pas de données médicales réelles.</p><a href="features.html?v=6">Voir l’état des fonctionnalités</a></footer>
+  </body>
+</html>

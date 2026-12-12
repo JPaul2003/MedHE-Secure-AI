@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5fbfd">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description" content="État des fonctionnalités prévues pour MedHE Secure AI.">
+    <title>Fonctionnalités — MedHE Secure AI</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="features">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="MedHE Secure AI, accueil">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>
+        <span class="brand-name">MedHE <strong>Secure AI</strong></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigation principale">
+        <a class="nav-link" data-page-link="home" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+        <a class="nav-link" data-page-link="features" href="features.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m19 15 2 1-2 3-2-1-2 1v2h-4v-2l-2-1-2 1-2-3 2-1v-3l-2-1 2-3 2 1 2-1V6h4v2l2 1 2-1 2 3-2 1z"/></svg>Fonctionnalités</a>
+        <a class="nav-link" data-page-link="users" href="users.html?v=6"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zm13-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 4 5"/></svg>Utilisateurs</a>
+        <a class="nav-link" data-page-link="documentation" href="documentation.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></svg>Documentation</a>
+        <a class="nav-link" data-page-link="results" href="results.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9zm6 0V5h4v15zm6 0V8h4v12z"/></svg>Résultats</a>
+        <a class="nav-link" data-page-link="about" href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>À propos</a>
+        <a class="login-button" href="auth.html?v=6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0z"/></svg>Se connecter</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-content">
+          <div class="breadcrumb"><a href="index.html">Accueil</a><span>/</span><span>Fonctionnalités</span></div>
+          <p class="eyebrow">Périmètre du projet</p>
+          <h1>Fonctionnalités <span>et état d’avancement</span></h1>
+          <p>Les modules ci-dessous distinguent les fonctions reliées au backend local des éléments encore à construire ou trop limités pour un usage clinique.</p>
+        </div>
+      </section>
+      <div class="page-content">
+        <section class="page-section">
+          <div class="page-section-heading">
+            <div><h2>Services et niveau de disponibilité</h2><p>Les fonctions ci-dessous décrivent l’état réellement configuré. L’accès clinique, l’inférence et les résultats de modèle restent désactivés tant que les autorisations et validations requises ne sont pas établies.</p></div>
+          </div>
+          <div class="module-grid">
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2zm13-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 4 5"/></svg></span><span class="status-badge is-prototype">Backend local</span></div>
+              <h3>Utilisateurs et accès</h3><p>Connexion, comptes, rôles, sessions, verrouillage, journal d’audit et TOTP fonctionnent en local. La récupération autonome reste à intégrer.</p>
+              <a class="button button-secondary" href="users.html?v=6">Ouvrir l’interface</a>
+            </article>
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg></span><span class="status-badge is-progress">Données cliniques désactivées</span></div>
+              <h3>Dossiers pseudonymisés</h3><p>Identifiants aléatoires, contrôle de propriété et métadonnées des ciphertexts. Aucun identifiant direct ni contenu clinique n’est recueilli.</p>
+              <a class="button button-secondary" href="patients.html">Ouvrir les dossiers</a>
+            </article>
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 0 1 4 0v2"/></svg></span><span class="status-badge is-progress">Modèle non configuré</span></div>
+              <h3>Chiffrement homomorphe</h3><p>Le moteur SEAL CKKS peut calculer sur des ciphertexts ; le point d’accès d’inférence reste fermé en l’absence de modèle configuré.</p>
+            </article>
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6"/></svg></span><span class="status-badge is-progress">Aucune donnée fournie</span></div>
+              <h3>Modèles et métriques</h3><p>Les outils d’évaluation C++ acceptent un CSV explicitement fourni par l’opérateur. Aucun jeu de données ni modèle pré-entraîné n’est inclus.</p>
+            </article>
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h6l3-7 3 14 2-7h2"/></svg></span><span class="status-badge is-progress">Indisponible</span></div>
+              <h3>Inférence privée</h3><p>Le client conserve sa clé secrète. L’API refuse les requêtes tant qu’aucun modèle n’est configuré.</p>
+              <a class="button button-secondary" data-role-access="admin doctor researcher client" href="http://127.0.0.1:8766/" hidden>Ouvrir l’interface de chiffrement</a>
+            </article>
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7v10H4zm9 0h7v10h-7zM11 12h2"/></svg></span><span class="status-badge is-planned">À construire</span></div>
+              <h3>Cascade à deux modèles</h3><p>Déclencher un second modèle selon la confiance, puis comparer coût et qualité des résultats.</p>
+            </article>
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span><span class="status-badge is-progress">Partiel</span></div>
+              <h3>Sécurité et audit</h3><p>Sessions, rôles, CSRF, verrouillage, TOTP et journal d’audit local. HTTPS est configurable avec un certificat opérateur; l’intégrité des fichiers et l’étude TorMENNt restent à faire.</p>
+              <a class="button button-secondary" href="security.html">Paramètres 2FA</a>
+            </article>
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/></svg></span><span class="status-badge is-progress">Partiel</span></div>
+              <h3>Tableau de bord</h3><p>Les nombres de comptes, sessions actives, échecs de connexion et événements d’audit viennent du backend. Les statistiques d’inférence et les alertes globales restent à relier.</p>
+            </article>
+            <article class="module-card">
+              <div class="module-card-top"><span class="module-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg></span><span class="status-badge is-progress">Partiel</span></div>
+              <h3>Benchmarks et rapports</h3><p>Les seuls rapports actuellement disponibles sont des agrégats opérationnels. Aucun benchmark de modèle n’est publié.</p>
+              <a class="button button-secondary" href="reports.html">Ouvrir les rapports</a>
+            </article>
+          </div>
+        </section>
+        <section class="page-section">
+          <div class="notice-panel"><span>!</span><p><strong>État de déploiement.</strong> Le backend est limité à localhost et le mode HTTPS doit être configuré par l’opérateur. Il n’existe aucun modèle clinique configuré, aucune inférence applicative et aucune validation clinique. N’utilisez pas de données de santé réelles.</p></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer"><a class="brand brand-footer" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v11h11v14H31v17H17V28H6V14h11z" fill="currentColor"/><path d="M9 22h8l4-7 5 17 4-10h9" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg><span class="brand-name">MedHE <strong>Secure AI</strong></span></a><p>Projet expérimental — pas un dispositif médical.</p></footer>
+  </body>
+</html>

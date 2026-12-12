@@ -1,0 +1,13 @@
+/build/
+/data/
+/.venv/
+/results/*.csv
+/__pycache__/
+*.py[cod]build*/
+.venv/
+__pycache__/
+*.db
+*.sqlite*
+*.pem
+*.key
+.env
