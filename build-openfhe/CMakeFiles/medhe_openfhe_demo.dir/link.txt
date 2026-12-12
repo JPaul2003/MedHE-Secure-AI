@@ -1,1 +1,0 @@
-/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/medhe_openfhe_demo.dir/src/openfhe_demo.cpp.o -o medhe_openfhe_demo   -L/usr/local/lib  -Wl,-rpath,/usr/local/lib libmedhe_core.a _deps/microsoft_seal-build/lib/libseal-4.1.a /usr/local/lib/libOPENFHEpke.so.1.6.1 /usr/local/lib/libOPENFHEbinfhe.so.1.6.1 /usr/local/lib/libOPENFHEcore.so.1.6.1 -ldl -fopenmp 

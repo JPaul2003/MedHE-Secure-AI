@@ -11,3 +11,37 @@ __pycache__/
 *.pem
 *.key
 .env
+# Build directories
+build/
+build-openfhe/
+cmake-build-*/
+
+# Compiled files
+*.o
+*.a
+*.so
+*.dll
+*.exe
+
+# Generated binaries
+medhe_demo
+medhe_tests
+medhe_he_client
+medhe_he_server
+medhe_he_demo
+medhe_openfhe_demo
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+!.env.example

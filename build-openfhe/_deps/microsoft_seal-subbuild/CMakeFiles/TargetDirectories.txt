@@ -1,3 +1,0 @@
-/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/CMakeFiles/microsoft_seal-populate.dir
-/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/CMakeFiles/edit_cache.dir
-/home/jean/MedHE-Secure-AI/build-openfhe/_deps/microsoft_seal-subbuild/CMakeFiles/rebuild_cache.dir
